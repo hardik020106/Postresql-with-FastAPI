@@ -12,7 +12,7 @@ from sqlalchemy import create_engine, text, Column, String, Integer
 from sqlalchemy.engine import make_url
 
 engine = create_engine(
-    make_url(DATABASE_URL).set(drivername="postgresql+pg8000")
+    make_url(DATABASE_URL).set(drivername="postgresql+psycopg")
 )
 with engine.connect() as conn:
     version = conn.execute(text("SELECT version()")).scalar()
